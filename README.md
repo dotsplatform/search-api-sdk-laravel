@@ -24,15 +24,18 @@ Bind the interface in the consumer's `AppServiceProvider::$bindings`:
 use Dotsplatform\SearchApiSdk\Client\SearchClient;
 use Dotsplatform\SearchApiSdk\Client\SearchHttpClient;
 use Dotsplatform\SearchApiSdk\Client\SearchItemCategoriesClient;
+use Dotsplatform\SearchApiSdk\Client\SearchItemOwnersClient;
 
 public array $bindings = [
     SearchClient::class => SearchHttpClient::class,
     SearchItemCategoriesClient::class => SearchHttpClient::class,
+    SearchItemOwnersClient::class => SearchHttpClient::class,
 ];
 ```
 
-`SearchItemCategoriesClient` is a separate interface, so adding it did not
-change `SearchClient` for consumers that implement it in their tests.
+`SearchItemCategoriesClient` (since v1.2.0) and `SearchItemOwnersClient` (since
+v1.3.0) are separate interfaces, so adding them did not change `SearchClient`
+for consumers that implement it in their tests.
 
 Tests can bind `SuccessSearchStubClient` / `FailSearchStubClient`.
 
@@ -120,6 +123,23 @@ $categories = $categoriesClient->searchCompanyItemCategories($accountId, $compan
 
 $categoryIds = $categories->getCategoryIds(); // ascending, at most 1000
 $provider = $categories->getRespondedProvider();
+```
+
+Item owners search (since v1.3.0) — which companies or shared Menus have an
+item whose **name** matches; used for "venues that sell dolma" on a city page.
+With `cityId`, owners of that city and owners without a city (shared Menus)
+are returned. Ids come ascending, capped at 1000.
+
+```php
+use Dotsplatform\SearchApiSdk\Client\SearchItemOwnersClient;
+use Dotsplatform\SearchApiSdk\DTO\Params\SearchItemOwnersQueryParams;
+
+$ownerIds = $itemOwnersClient->searchAccountItemOwners($accountId, SearchItemOwnersQueryParams::fromArray([
+    'q' => 'долма',
+    'cityId' => $cityId,
+    'statuses' => [1, 2],
+    'source' => SearchRequestSource::WEB,
+]))->getOwnerIds();
 ```
 
 The minimum query length is 3 characters (MySQL FULLTEXT min token size on
