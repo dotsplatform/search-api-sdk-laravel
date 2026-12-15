@@ -10,12 +10,14 @@
 namespace Dotsplatform\SearchApiSdk\Client;
 
 use Dotsplatform\SearchApiSdk\DTO\Params\SearchDocumentsQueryParams;
+use Dotsplatform\SearchApiSdk\DTO\Params\SearchItemCategoriesQueryParams;
 use Dotsplatform\SearchApiSdk\DTO\Params\SearchItemOwnersQueryParams;
 use Dotsplatform\SearchApiSdk\DTO\Params\StoreSearchDocumentsParams;
 use Dotsplatform\SearchApiSdk\DTO\Response\SearchDocumentsResult;
+use Dotsplatform\SearchApiSdk\DTO\Response\SearchItemCategoriesResult;
 use Dotsplatform\SearchApiSdk\DTO\Response\SearchItemOwnersResult;
 
-class SearchHttpClient extends HttpClient implements SearchClient, SearchItemOwnersClient
+class SearchHttpClient extends HttpClient implements SearchClient, SearchItemOwnersClient, SearchItemCategoriesClient
 {
     private const ACCOUNT_URL = '/api/v1/accounts/%s';
 
@@ -28,6 +30,8 @@ class SearchHttpClient extends HttpClient implements SearchClient, SearchItemOwn
     private const ACCOUNT_COMPANY_ITEMS_SEARCH_URL = '/api/v1/accounts/%s/companies/%s/items/search';
 
     private const ACCOUNT_ITEM_OWNERS_SEARCH_URL = '/api/v1/accounts/%s/items/owners/search';
+
+    private const ACCOUNT_COMPANY_ITEMS_CATEGORIES_SEARCH_URL = '/api/v1/accounts/%s/companies/%s/items/categories/search';
 
     public function storeDocuments(string $accountId, StoreSearchDocumentsParams $params): void
     {
@@ -81,6 +85,18 @@ class SearchHttpClient extends HttpClient implements SearchClient, SearchItemOwn
     {
         return SearchItemOwnersResult::fromArray(
             $this->get(sprintf(self::ACCOUNT_ITEM_OWNERS_SEARCH_URL, $accountId), [
+                'query' => $params->toArray(),
+            ]),
+        );
+    }
+
+    public function searchCompanyItemCategories(
+        string $accountId,
+        string $companyId,
+        SearchItemCategoriesQueryParams $params,
+    ): SearchItemCategoriesResult {
+        return SearchItemCategoriesResult::fromArray(
+            $this->get(sprintf(self::ACCOUNT_COMPANY_ITEMS_CATEGORIES_SEARCH_URL, $accountId, $companyId), [
                 'query' => $params->toArray(),
             ]),
         );

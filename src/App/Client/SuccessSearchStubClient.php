@@ -10,12 +10,14 @@
 namespace Dotsplatform\SearchApiSdk\Client;
 
 use Dotsplatform\SearchApiSdk\DTO\Params\SearchDocumentsQueryParams;
+use Dotsplatform\SearchApiSdk\DTO\Params\SearchItemCategoriesQueryParams;
 use Dotsplatform\SearchApiSdk\DTO\Params\SearchItemOwnersQueryParams;
 use Dotsplatform\SearchApiSdk\DTO\Params\StoreSearchDocumentsParams;
 use Dotsplatform\SearchApiSdk\DTO\Response\SearchDocumentsResult;
+use Dotsplatform\SearchApiSdk\DTO\Response\SearchItemCategoriesResult;
 use Dotsplatform\SearchApiSdk\DTO\Response\SearchItemOwnersResult;
 
-class SuccessSearchStubClient implements SearchClient, SearchItemOwnersClient
+class SuccessSearchStubClient implements SearchClient, SearchItemOwnersClient, SearchItemCategoriesClient
 {
     public function storeDocuments(string $accountId, StoreSearchDocumentsParams $params): void
     {
@@ -49,6 +51,14 @@ class SuccessSearchStubClient implements SearchClient, SearchItemOwnersClient
     public function searchAccountItemOwners(string $accountId, SearchItemOwnersQueryParams $params): SearchItemOwnersResult
     {
         return SearchItemOwnersResult::fromArray(['ownerIds' => []]);
+    }
+
+    public function searchCompanyItemCategories(
+        string $accountId,
+        string $companyId,
+        SearchItemCategoriesQueryParams $params,
+    ): SearchItemCategoriesResult {
+        return SearchItemCategoriesResult::fromArray([]);
     }
 
     private function makeEmptyResult(SearchDocumentsQueryParams $params): SearchDocumentsResult
