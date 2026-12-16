@@ -25,16 +25,18 @@ use Dotsplatform\SearchApiSdk\Client\SearchClient;
 use Dotsplatform\SearchApiSdk\Client\SearchHttpClient;
 use Dotsplatform\SearchApiSdk\Client\SearchItemCategoriesClient;
 use Dotsplatform\SearchApiSdk\Client\SearchItemOwnersClient;
+use Dotsplatform\SearchApiSdk\Client\SearchDocumentCountsClient;
 
 public array $bindings = [
     SearchClient::class => SearchHttpClient::class,
     SearchItemCategoriesClient::class => SearchHttpClient::class,
     SearchItemOwnersClient::class => SearchHttpClient::class,
+    SearchDocumentCountsClient::class => SearchHttpClient::class,
 ];
 ```
 
-`SearchItemCategoriesClient` (since v1.2.0) and `SearchItemOwnersClient` (since
-v1.3.0) are separate interfaces, so adding them did not change `SearchClient`
+`SearchItemCategoriesClient` (since v1.2.0), `SearchItemOwnersClient` (since
+v1.3.0) and `SearchDocumentCountsClient` (since v1.5.0) are separate interfaces, so adding them did not change `SearchClient`
 for consumers that implement it in their tests.
 
 Tests can bind `SuccessSearchStubClient` / `FailSearchStubClient`.
@@ -161,3 +163,17 @@ vendor/bin/phpunit
 vendor/bin/phpstan analyse --memory-limit=2G
 vendor/bin/php-cs-fixer fix
 ```
+
+### Document counts
+
+```php
+use Dotsplatform\SearchApiSdk\Client\SearchDocumentCountsClient;
+use Dotsplatform\SearchApiSdk\Entities\SearchDocumentType;
+
+// Documents of the account in one language, per type, as the service's search provider holds them.
+$counts = $documentCountsClient->countAccountDocuments($accountId, 'ua');
+$companyDocuments = $counts->getCount(SearchDocumentType::COMPANY);
+```
+
+There is one document per entity and language, so with a language the counts match the number of entities.
+The service does not fall back to MySQL here: when Meilisearch is unavailable the request fails.

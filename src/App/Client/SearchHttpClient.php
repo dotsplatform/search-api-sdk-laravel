@@ -13,15 +13,18 @@ use Dotsplatform\SearchApiSdk\DTO\Params\SearchDocumentsQueryParams;
 use Dotsplatform\SearchApiSdk\DTO\Params\SearchItemCategoriesQueryParams;
 use Dotsplatform\SearchApiSdk\DTO\Params\SearchItemOwnersQueryParams;
 use Dotsplatform\SearchApiSdk\DTO\Params\StoreSearchDocumentsParams;
+use Dotsplatform\SearchApiSdk\DTO\Response\SearchDocumentCountsResult;
 use Dotsplatform\SearchApiSdk\DTO\Response\SearchDocumentsResult;
 use Dotsplatform\SearchApiSdk\DTO\Response\SearchItemCategoriesResult;
 use Dotsplatform\SearchApiSdk\DTO\Response\SearchItemOwnersResult;
 
-class SearchHttpClient extends HttpClient implements SearchClient, SearchItemOwnersClient, SearchItemCategoriesClient
+class SearchHttpClient extends HttpClient implements SearchClient, SearchItemOwnersClient, SearchItemCategoriesClient, SearchDocumentCountsClient
 {
     private const ACCOUNT_URL = '/api/v1/accounts/%s';
 
     private const ACCOUNT_DOCUMENTS_URL = '/api/v1/accounts/%s/documents';
+
+    private const ACCOUNT_DOCUMENTS_COUNTS_URL = '/api/v1/accounts/%s/documents/counts';
 
     private const ACCOUNT_SEARCH_URL = '/api/v1/accounts/%s/search';
 
@@ -98,6 +101,20 @@ class SearchHttpClient extends HttpClient implements SearchClient, SearchItemOwn
         return SearchItemCategoriesResult::fromArray(
             $this->get(sprintf(self::ACCOUNT_COMPANY_ITEMS_CATEGORIES_SEARCH_URL, $accountId, $companyId), [
                 'query' => $params->toArray(),
+            ]),
+        );
+    }
+
+    public function countAccountDocuments(string $accountId, ?string $lang = null): SearchDocumentCountsResult
+    {
+        $query = [];
+        if ($lang !== null) {
+            $query['lang'] = $lang;
+        }
+
+        return SearchDocumentCountsResult::fromArray(
+            $this->get(sprintf(self::ACCOUNT_DOCUMENTS_COUNTS_URL, $accountId), [
+                'query' => $query,
             ]),
         );
     }
