@@ -27,4 +27,19 @@ class SearchItemOwnersResultTest extends TestCase
 
         $this->assertSame([], $result->getOwnerIds());
     }
+
+    public function testTypoOwnerIdsAreReturnedApart(): void
+    {
+        $result = SearchItemOwnersResult::fromArray(['ownerIds' => ['c1'], 'typoOwnerIds' => ['c2', null]]);
+
+        $this->assertSame(['c1'], $result->getOwnerIds());
+        $this->assertSame(['c2'], $result->getTypoOwnerIds());
+    }
+
+    public function testMissingTypoOwnerIdsMeanNoTypoOwners(): void
+    {
+        $result = SearchItemOwnersResult::fromArray(['ownerIds' => ['c1']]);
+
+        $this->assertSame([], $result->getTypoOwnerIds());
+    }
 }
