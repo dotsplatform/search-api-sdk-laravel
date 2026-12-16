@@ -9,16 +9,20 @@
 
 namespace Dotsplatform\SearchApiSdk\Client;
 
+use Dotsplatform\SearchApiSdk\DTO\Params\AutocompleteQueryParams;
+use Dotsplatform\SearchApiSdk\DTO\Params\PopularQueriesQueryParams;
 use Dotsplatform\SearchApiSdk\DTO\Params\SearchDocumentsQueryParams;
 use Dotsplatform\SearchApiSdk\DTO\Params\SearchItemCategoriesQueryParams;
 use Dotsplatform\SearchApiSdk\DTO\Params\SearchItemOwnersQueryParams;
 use Dotsplatform\SearchApiSdk\DTO\Params\StoreSearchDocumentsParams;
+use Dotsplatform\SearchApiSdk\DTO\Response\AutocompleteResult;
+use Dotsplatform\SearchApiSdk\DTO\Response\PopularQueriesResult;
 use Dotsplatform\SearchApiSdk\DTO\Response\SearchDocumentCountsResult;
 use Dotsplatform\SearchApiSdk\DTO\Response\SearchDocumentsResult;
 use Dotsplatform\SearchApiSdk\DTO\Response\SearchItemCategoriesResult;
 use Dotsplatform\SearchApiSdk\DTO\Response\SearchItemOwnersResult;
 
-class SuccessSearchStubClient implements SearchClient, SearchItemOwnersClient, SearchItemCategoriesClient, SearchDocumentCountsClient
+class SuccessSearchStubClient implements SearchClient, SearchItemOwnersClient, SearchItemCategoriesClient, SearchDocumentCountsClient, SearchAutocompleteClient
 {
     public function storeDocuments(string $accountId, StoreSearchDocumentsParams $params): void
     {
@@ -75,5 +79,15 @@ class SuccessSearchStubClient implements SearchClient, SearchItemOwnersClient, S
     public function countAccountDocuments(string $accountId, ?string $lang = null): SearchDocumentCountsResult
     {
         return SearchDocumentCountsResult::fromArray(['provider' => 'stub', 'counts' => []]);
+    }
+
+    public function autocomplete(string $accountId, AutocompleteQueryParams $params): AutocompleteResult
+    {
+        return AutocompleteResult::fromArray(['groups' => [], 'suggestions' => [], 'respondedProvider' => 'stub']);
+    }
+
+    public function getPopularQueries(string $accountId, PopularQueriesQueryParams $params): PopularQueriesResult
+    {
+        return PopularQueriesResult::fromArray(['queries' => []]);
     }
 }
