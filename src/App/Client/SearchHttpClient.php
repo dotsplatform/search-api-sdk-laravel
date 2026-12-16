@@ -9,16 +9,20 @@
 
 namespace Dotsplatform\SearchApiSdk\Client;
 
+use Dotsplatform\SearchApiSdk\DTO\Params\AutocompleteQueryParams;
+use Dotsplatform\SearchApiSdk\DTO\Params\PopularQueriesQueryParams;
 use Dotsplatform\SearchApiSdk\DTO\Params\SearchDocumentsQueryParams;
 use Dotsplatform\SearchApiSdk\DTO\Params\SearchItemCategoriesQueryParams;
 use Dotsplatform\SearchApiSdk\DTO\Params\SearchItemOwnersQueryParams;
 use Dotsplatform\SearchApiSdk\DTO\Params\StoreSearchDocumentsParams;
+use Dotsplatform\SearchApiSdk\DTO\Response\AutocompleteResult;
+use Dotsplatform\SearchApiSdk\DTO\Response\PopularQueriesResult;
 use Dotsplatform\SearchApiSdk\DTO\Response\SearchDocumentCountsResult;
 use Dotsplatform\SearchApiSdk\DTO\Response\SearchDocumentsResult;
 use Dotsplatform\SearchApiSdk\DTO\Response\SearchItemCategoriesResult;
 use Dotsplatform\SearchApiSdk\DTO\Response\SearchItemOwnersResult;
 
-class SearchHttpClient extends HttpClient implements SearchClient, SearchItemOwnersClient, SearchItemCategoriesClient, SearchDocumentCountsClient
+class SearchHttpClient extends HttpClient implements SearchClient, SearchItemOwnersClient, SearchItemCategoriesClient, SearchDocumentCountsClient, SearchAutocompleteClient
 {
     private const ACCOUNT_URL = '/api/v1/accounts/%s';
 
@@ -27,6 +31,10 @@ class SearchHttpClient extends HttpClient implements SearchClient, SearchItemOwn
     private const ACCOUNT_DOCUMENTS_COUNTS_URL = '/api/v1/accounts/%s/documents/counts';
 
     private const ACCOUNT_SEARCH_URL = '/api/v1/accounts/%s/search';
+
+    private const ACCOUNT_AUTOCOMPLETE_URL = '/api/v1/accounts/%s/autocomplete';
+
+    private const ACCOUNT_POPULAR_QUERIES_URL = '/api/v1/accounts/%s/popular-queries';
 
     private const COMPANY_URL = '/api/v1/companies/%s';
 
@@ -115,6 +123,24 @@ class SearchHttpClient extends HttpClient implements SearchClient, SearchItemOwn
         return SearchDocumentCountsResult::fromArray(
             $this->get(sprintf(self::ACCOUNT_DOCUMENTS_COUNTS_URL, $accountId), [
                 'query' => $query,
+            ]),
+        );
+    }
+
+    public function autocomplete(string $accountId, AutocompleteQueryParams $params): AutocompleteResult
+    {
+        return AutocompleteResult::fromArray(
+            $this->get(sprintf(self::ACCOUNT_AUTOCOMPLETE_URL, $accountId), [
+                'query' => $params->toArray(),
+            ]),
+        );
+    }
+
+    public function getPopularQueries(string $accountId, PopularQueriesQueryParams $params): PopularQueriesResult
+    {
+        return PopularQueriesResult::fromArray(
+            $this->get(sprintf(self::ACCOUNT_POPULAR_QUERIES_URL, $accountId), [
+                'query' => $params->toArray(),
             ]),
         );
     }

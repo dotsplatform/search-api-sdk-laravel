@@ -1,0 +1,44 @@
+<?php
+
+/**
+ * Description of AutocompleteQueryParamsTest.php.
+ *
+ * @copyright Copyright (c) DOTSPLATFORM, LLC
+ * @author    Yehor Herasymchuk <yehor@dotsplatform.com>
+ */
+
+namespace Tests;
+
+use Dotsplatform\SearchApiSdk\DTO\Params\AutocompleteQueryParams;
+use Dotsplatform\SearchApiSdk\DTO\Params\PopularQueriesQueryParams;
+use PHPUnit\Framework\TestCase;
+
+class AutocompleteQueryParamsTest extends TestCase
+{
+    public function testEmptyParamsAreLeftOutAndFinalIsSentAsNumber(): void
+    {
+        $params = AutocompleteQueryParams::fromArray([
+            'q' => 'піц',
+            'cityId' => 'city-1',
+            'types' => [],
+            'limit' => 8,
+        ]);
+
+        $this->assertSame(['q' => 'піц', 'cityId' => 'city-1', 'limit' => 8, 'final' => 0], $params->toArray());
+    }
+
+    public function testFinalSearch(): void
+    {
+        $params = AutocompleteQueryParams::fromArray(['q' => 'піца', 'final' => true, 'types' => ['item']]);
+
+        $this->assertTrue($params->isFinal());
+        $this->assertSame(['q' => 'піца', 'types' => ['item'], 'final' => 1], $params->toArray());
+    }
+
+    public function testPopularQueriesParamsKeepOnlyTheScope(): void
+    {
+        $params = PopularQueriesQueryParams::fromArray(['companyId' => 'company-1']);
+
+        $this->assertSame(['companyId' => 'company-1'], $params->toArray());
+    }
+}
