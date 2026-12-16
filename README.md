@@ -130,6 +130,10 @@ item whose **name** matches; used for "venues that sell dolma" on a city page.
 With `cityId`, owners of that city and owners without a city (shared Menus)
 are returned. Ids come ascending, capped at 1000.
 
+`getOwnerIds()` are exact matches. `getTypoOwnerIds()` (since v1.4.0) are owners
+that match only with a typo: use them when none of the exact owners can be shown.
+The service does not know which venues are visible.
+
 ```php
 use Dotsplatform\SearchApiSdk\Client\SearchItemOwnersClient;
 use Dotsplatform\SearchApiSdk\DTO\Params\SearchItemOwnersQueryParams;
