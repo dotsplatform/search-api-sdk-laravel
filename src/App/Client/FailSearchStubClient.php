@@ -13,12 +13,13 @@ use Dotsplatform\SearchApiSdk\DTO\Params\SearchDocumentsQueryParams;
 use Dotsplatform\SearchApiSdk\DTO\Params\SearchItemCategoriesQueryParams;
 use Dotsplatform\SearchApiSdk\DTO\Params\SearchItemOwnersQueryParams;
 use Dotsplatform\SearchApiSdk\DTO\Params\StoreSearchDocumentsParams;
+use Dotsplatform\SearchApiSdk\DTO\Response\SearchDocumentCountsResult;
 use Dotsplatform\SearchApiSdk\DTO\Response\SearchDocumentsResult;
 use Dotsplatform\SearchApiSdk\DTO\Response\SearchItemCategoriesResult;
 use Dotsplatform\SearchApiSdk\DTO\Response\SearchItemOwnersResult;
 use Dotsplatform\SearchApiSdk\Exceptions\SearchApiException;
 
-class FailSearchStubClient implements SearchClient, SearchItemOwnersClient, SearchItemCategoriesClient
+class FailSearchStubClient implements SearchClient, SearchItemOwnersClient, SearchItemCategoriesClient, SearchDocumentCountsClient
 {
     public function storeDocuments(string $accountId, StoreSearchDocumentsParams $params): void
     {
@@ -63,6 +64,11 @@ class FailSearchStubClient implements SearchClient, SearchItemOwnersClient, Sear
         string $companyId,
         SearchItemCategoriesQueryParams $params,
     ): SearchItemCategoriesResult {
+        $this->fail();
+    }
+
+    public function countAccountDocuments(string $accountId, ?string $lang = null): SearchDocumentCountsResult
+    {
         $this->fail();
     }
 
