@@ -24,6 +24,11 @@ class AutocompleteResult extends DTO
     protected string $respondedProvider = '';
 
     /**
+     * category id => matching items in the company; only when asked with `withItemCategoryCounts`
+     */
+    protected array $itemCategoryCounts = [];
+
+    /**
      * A group that was not asked for, or is missing in the answer, is an empty result.
      */
     public function getGroup(string $type): SearchDocumentsResult
@@ -73,5 +78,31 @@ class AutocompleteResult extends DTO
     public function getRespondedProvider(): string
     {
         return $this->respondedProvider;
+    }
+
+    /**
+     * @return array<string, int> category id => every matching item in it (not only the returned ones)
+     */
+    public function getItemCategoryCounts(): array
+    {
+        return $this->filterItemCounts($this->itemCategoryCounts);
+    }
+
+    /**
+     * @param array<mixed> $rawItemCounts
+     * @return array<string, int> category id => matching items; malformed entries are skipped
+     */
+    private function filterItemCounts(array $rawItemCounts): array
+    {
+        $itemCounts = [];
+        foreach ($rawItemCounts as $categoryId => $itemCount) {
+            if (! is_int($itemCount)) {
+                continue;
+            }
+
+            $itemCounts[(string) $categoryId] = $itemCount;
+        }
+
+        return $itemCounts;
     }
 }

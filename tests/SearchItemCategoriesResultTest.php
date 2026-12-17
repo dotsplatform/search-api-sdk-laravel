@@ -34,4 +34,11 @@ class SearchItemCategoriesResultTest extends TestCase
         $this->assertSame([], $result->getCategoryIds());
         $this->assertNull($result->getRespondedProvider());
     }
+
+    public function testItemCountsAreReadAndMalformedOnesSkipped(): void
+    {
+        $result = SearchItemCategoriesResult::fromArray(['itemCounts' => ['cat-1' => 4, 'cat-2' => null]]);
+
+        $this->assertSame(['cat-1' => 4], $result->getItemCounts());
+    }
 }
