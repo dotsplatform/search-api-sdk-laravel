@@ -130,8 +130,9 @@ class SearchHttpClient extends HttpClient implements SearchClient, SearchItemOwn
     public function autocomplete(string $accountId, AutocompleteQueryParams $params): AutocompleteResult
     {
         return AutocompleteResult::fromArray(
-            $this->get(sprintf(self::ACCOUNT_AUTOCOMPLETE_URL, $accountId), [
-                'query' => $params->toArray(),
+            // POST: the open venues list (companyIds) can hold hundreds of ids.
+            $this->post(sprintf(self::ACCOUNT_AUTOCOMPLETE_URL, $accountId), [
+                'json' => $params->toArray(),
             ]),
         );
     }

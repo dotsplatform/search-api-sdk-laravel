@@ -35,6 +35,13 @@ class AutocompleteQueryParamsTest extends TestCase
         $this->assertSame(['q' => 'піца', 'types' => ['item'], 'final' => 1], $params->toArray());
     }
 
+    public function testCompanyIdsAreSent(): void
+    {
+        $params = AutocompleteQueryParams::fromArray(['q' => 'кока', 'cityId' => 'city-1', 'companyIds' => ['c1', 'c2']]);
+
+        $this->assertSame(['c1', 'c2'], $params->toArray()['companyIds']);
+    }
+
     public function testPopularQueriesParamsKeepOnlyTheScope(): void
     {
         $params = PopularQueriesQueryParams::fromArray(['companyId' => 'company-1']);

@@ -59,6 +59,11 @@ abstract class HttpClient
         return $this->request('GET', $uri, $options);
     }
 
+    protected function post(string $uri, array $options = []): array
+    {
+        return $this->request('POST', $uri, $options);
+    }
+
     protected function put(string $uri, array $options = []): array
     {
         return $this->request('PUT', $uri, $options);

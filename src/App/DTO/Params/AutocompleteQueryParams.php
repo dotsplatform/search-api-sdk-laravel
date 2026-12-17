@@ -12,7 +12,7 @@ namespace Dotsplatform\SearchApiSdk\DTO\Params;
 use Dots\Data\DTO;
 
 /**
- * GET accounts/{account}/autocomplete. `types` ⊂ company/category/item (none = all), `limit` per group (max 20),
+ * POST accounts/{account}/autocomplete (JSON body). `types` ⊂ company/category/item (none = all), `limit` per group (max 20),
  * `final` = the customer finished the search (only then the request is logged). `q` 2–64 characters.
  */
 class AutocompleteQueryParams extends DTO
@@ -22,6 +22,9 @@ class AutocompleteQueryParams extends DTO
     protected ?string $cityId = null;
 
     protected ?string $companyId = null;
+
+    // Only documents of these owners (the city page's open venues); sent in the POST body.
+    protected ?array $companyIds = null;
 
     protected ?array $types = null;
 
