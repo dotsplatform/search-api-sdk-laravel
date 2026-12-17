@@ -35,6 +35,15 @@ class AutocompleteQueryParamsTest extends TestCase
         $this->assertSame(['q' => 'піца', 'types' => ['item'], 'final' => 1], $params->toArray());
     }
 
+    public function testItemCategoryCountsFlagIsSentOnlyWhenAsked(): void
+    {
+        $asked = AutocompleteQueryParams::fromArray(['q' => 'молоко', 'companyId' => 'c1', 'withItemCategoryCounts' => true]);
+        $notAsked = AutocompleteQueryParams::fromArray(['q' => 'молоко', 'companyId' => 'c1']);
+
+        $this->assertSame(1, $asked->toArray()['withItemCategoryCounts']);
+        $this->assertArrayNotHasKey('withItemCategoryCounts', $notAsked->toArray());
+    }
+
     public function testCompanyIdsAreSent(): void
     {
         $params = AutocompleteQueryParams::fromArray(['q' => 'кока', 'cityId' => 'city-1', 'companyIds' => ['c1', 'c2']]);

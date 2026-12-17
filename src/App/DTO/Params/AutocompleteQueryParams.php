@@ -14,6 +14,7 @@ use Dots\Data\DTO;
 /**
  * POST accounts/{account}/autocomplete (JSON body). `types` ⊂ company/category/item (none = all), `limit` per group (max 20),
  * `final` = the customer finished the search (only then the request is logged). `q` 2–64 characters.
+ * `withItemCategoryCounts` (needs `companyId`) adds every matching item's count per category.
  */
 class AutocompleteQueryParams extends DTO
 {
@@ -42,6 +43,8 @@ class AutocompleteQueryParams extends DTO
 
     protected bool $final = false;
 
+    protected bool $withItemCategoryCounts = false;
+
     public function getQ(): string
     {
         return $this->q;
@@ -56,6 +59,10 @@ class AutocompleteQueryParams extends DTO
     {
         $data = parent::toArray();
         $data['final'] = (int) $this->final;
+        unset($data['withItemCategoryCounts']);
+        if ($this->withItemCategoryCounts) {
+            $data['withItemCategoryCounts'] = 1;
+        }
 
         return array_filter($data, fn ($value) => $value !== null && $value !== []);
     }

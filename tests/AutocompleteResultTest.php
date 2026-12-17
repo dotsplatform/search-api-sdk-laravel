@@ -36,6 +36,16 @@ class AutocompleteResultTest extends TestCase
         $this->assertSame('meilisearch', $result->getRespondedProvider());
     }
 
+    public function testItemCategoryCountsSkipMalformedEntries(): void
+    {
+        $result = AutocompleteResult::fromArray([
+            'itemCategoryCounts' => ['cat-1' => 12, 'cat-2' => 'x', 15 => 3],
+        ]);
+
+        $this->assertSame(['cat-1' => 12, '15' => 3], $result->getItemCategoryCounts());
+        $this->assertSame([], AutocompleteResult::fromArray([])->getItemCategoryCounts());
+    }
+
     public function testMalformedGroupIsEmpty(): void
     {
         $result = AutocompleteResult::fromArray(['groups' => ['item' => 'broken']]);
